@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VINOS PREMIUM</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Montserrat',sans-serif;}
+body{background:#0f0f0f;color:white;overflow-x:hidden;}
+
+/* HEADER */
+header{
+height:100vh;
+background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.9)),
+url('https://images.unsplash.com/photo-1510626176961-4b37d6f0b3c4');
+background-size:cover;
+background-position:center;
+display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;
+transition:1s;
+}
+
+header h1{font-size:50px;letter-spacing:3px;color:#d4af37;}
+header p{margin-top:15px;font-weight:300;font-size:18px;opacity:.8;}
+
+.hero-btn,.btn{
+margin-top:20px;
+padding:12px 28px;
+border:none;
+border-radius:40px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+background:#d4af37;
+}
+.hero-btn:hover,.btn:hover{background:white;color:black;}
+
+.section{padding:80px 20px;text-align:center;}
+.section h2{font-size:32px;margin-bottom:40px;color:#d4af37;}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+max-width:1200px;
+margin:auto;
+}
+
+.card{
+background:#1a1a1a;
+border-radius:20px;
+padding:30px;
+transition:.4s;
+border:1px solid rgba(212,175,55,.2);
+cursor:pointer;
+}
+.card:hover{transform:translateY(-12px);box-shadow:0 15px 40px rgba(212,175,55,.2);}
+
+.price{color:#00ff88;font-size:22px;margin:15px 0;font-weight:700;}
+
+/* CARRITO */
+.cart{
+position:fixed;top:20px;right:20px;background:#d4af37;
+padding:12px 20px;border-radius:30px;font-weight:bold;cursor:pointer;z-index:1000;
+}
+
+.cart-box{
+position:fixed;right:20px;top:80px;background:#1a1a1a;
+width:320px;padding:20px;border-radius:20px;display:none;
+box-shadow:0 20px 50px rgba(0,0,0,.7);
+}
+
+.cart-box ul{list-style:none;margin-bottom:15px;}
+.cart-box li{margin-bottom:8px;font-size:14px;}
+
+/* WHATSAPP */
+.whatsapp{
+position:fixed;bottom:20px;right:20px;background:#25D366;
+padding:15px 20px;border-radius:50px;font-weight:bold;
+text-decoration:none;color:white;box-shadow:0 10px 25px rgba(0,0,0,.5);
+transition:.3s;
+}
+.whatsapp:hover{transform:scale(1.1);}
+
+/* MODAL PRODUCTO */
+#productModal{
+position:fixed;top:0;left:0;width:100%;height:100%;
+background:rgba(0,0,0,.95);
+display:none;z-index:2000;overflow-y:auto;
+animation:fade .4s ease-in-out;
+}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+.modal-content{
+max-width:1000px;margin:60px auto;padding:30px;color:white;text-align:center;
+}
+
+.modal-content img{
+width:250px;border-radius:15px;margin:10px;
+}
+
+.close-btn{
+background:red;border:none;padding:8px 20px;border-radius:20px;cursor:pointer;float:right;
+}
+
+footer{text-align:center;padding:40px 20px;background:#111;margin-top:60px;font-size:14px;opacity:.6;}
+</style>
+</head>
+
+<body>
+
+<div class="cart" onclick="toggleCart()">🛒 (<span id="count">0</span>)</div>
+
+<div class="cart-box" id="cartBox">
+<h3>Tu Pedido 🥂</h3>
+<ul id="items"></ul>
+<p><strong>Total: $<span id="total">0</span>k</strong></p>
+<button class="btn" onclick="sendWhatsApp()">Enviar Pedido</button>
+</div>
+
+<header id="mainHeader">
+<h1>VINOS PREMIUM</h1>
+<p>Elegancia • Juventud • Sabor Exclusivo</p>
+<button class="hero-btn" onclick="scrollToProducts()">Ver Productos</button>
+</header>
+
+<section class="section" id="productos">
+<h2>Nuestros Productos</h2>
+
+<div class="products">
+
+<div class="card" onclick="openProduct('uva',20)">
+<h3>🍇 Vino de Uva</h3>
+<p class="price">20k / Litro</p>
+</div>
+
+<div class="card" onclick="openProduct('especial',25)">
+<h3>🍉🍊🫐🫘 Vinos Especiales</h3>
+<p class="price">25k / Litro</p>
+</div>
+
+<div class="card" onclick="openProduct('whisky',35)">
+<h3>🥃 Crema de Whisky</h3>
+<p class="price">35k / Litro</p>
+</div>
+
+</div>
+</section>
+
+<footer>
+⚡ Domicilio GRATIS | Instagram: @JuanzGlock_
+</footer>
+
+<a href="https://wa.me/573157930994" target="_blank" class="whatsapp">📲 WhatsApp</a>
+
+<!-- MODAL -->
+<div id="productModal">
+<div class="modal-content">
+<button class="close-btn" onclick="closeProduct()">Cerrar ✖</button>
+<h1 id="productTitle" style="color:#d4af37;"></h1>
+<p id="productDesc"></p>
+<div id="productGallery"></div>
+<button class="btn" id="addToCartBtn">Agregar al carrito</button>
+<button class="btn" id="productWhatsApp" style="background:#25D366;">Pedir por WhatsApp</button>
+</div>
+</div>
+
+<script>
+let total=0,count=0,order="";
+let phone="573157930994";
+
+/* Cargar carrito guardado */
+window.onload=function(){
+let saved=localStorage.getItem("cart");
+if(saved){
+let data=JSON.parse(saved);
+total=data.total;count=data.count;order=data.order;
+document.getElementById("count").innerText=count;
+document.getElementById("total").innerText=total;
+}
+}
+
+function saveCart(){
+localStorage.setItem("cart",JSON.stringify({total,count,order}));
+}
+
+function add(product,price){
+count++;total+=price;
+order+=product+" - "+price+"k%0A";
+document.getElementById("count").innerText=count;
+document.getElementById("total").innerText=total;
+let li=document.createElement("li");
+li.innerText=product+" - "+price+"k";
+document.getElementById("items").appendChild(li);
+saveCart();
+}
+
+function toggleCart(){
+let box=document.getElementById("cartBox");
+box.style.display=box.style.display==="block"?"none":"block";
+}
+
+function sendWhatsApp(){
+let message="Hola quiero hacer este pedido:%0A"+order+"%0ATotal: "+total+"k";
+window.open("https://wa.me/"+phone+"?text="+message,"_blank");
+}
+
+function scrollToProducts(){
+document.getElementById("productos").scrollIntoView({behavior:"smooth"});
+}
+
+/* PRODUCTOS SPA */
+function openProduct(type,price){
+
+let title="",desc="",images=[],bg="",msg="";
+
+if(type==="uva"){
+title="🍇 Vino de Uva Premium";
+desc="Vino artesanal de sabor suave y elegante.";
+images=[
+"https://images.unsplash.com/photo-1510626176961-4b37d6f0b3c4",
+"https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb"
+];
+bg=images[0];
+msg="Hola quiero pedir Vino de Uva";
+}
+
+if(type==="especial"){
+title="🍉 Vinos Especiales";
+desc="Sabores: Sandía, Maracuyá, Arándano y Café.";
+images=[
+"https://images.unsplash.com/photo-1551024709-8f23befc6b8d",
+"https://images.unsplash.com/photo-1527169402691-a4f8d2c5f9c5"
+];
+bg=images[0];
+msg="Hola quiero pedir Vino Especial";
+}
+
+if(type==="whisky"){
+title="🥃 Crema de Whisky";
+desc="Beilis, Café y Maracuyá. Textura cremosa.";
+images=[
+"https://images.unsplash.com/photo-1582574688819-6d43f4cbe0c1",
+"https://images.unsplash.com/photo-1604908176997-43197d9a33e3"
+];
+bg=images[0];
+msg="Hola quiero pedir Crema de Whisky";
+}
+
+document.getElementById("productTitle").innerText=title;
+document.getElementById("productDesc").innerText=desc;
+
+let gallery=document.getElementById("productGallery");
+gallery.innerHTML="";
+images.forEach(img=>{
+let image=document.createElement("img");
+image.src=img;
+gallery.appendChild(image);
+});
+
+document.getElementById("mainHeader").style.background=
+"linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.9)),url('"+bg+"')";
+document.getElementById("mainHeader").style.backgroundSize="cover";
+
+document.getElementById("addToCartBtn").onclick=function(){
+add(title.replace(" Premium",""),price);
+}
+
+document.getElementById("productWhatsApp").onclick=function(){
+window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank");
+}
+
+document.getElementById("productModal").style.display="block";
+}
+
+function closeProduct(){
+document.getElementById("productModal").style.display="none";
+}
+</script>
+
+</body>
+</html>
